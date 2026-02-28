@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nabadiganta Coaching Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --teal:#0d9488;
+    --teal-dark:#0f766e;
+    --teal-light:#99f6e4;
+    --blue:#1e40af;
+    --blue-mid:#2563eb;
+    --blue-light:#dbeafe;
+    --grad:linear-gradient(135deg,#0f766e 0%,#1e40af 100%);
+    --grad2:linear-gradient(135deg,#134e4a 0%,#1e3a8a 100%);
+    --white:#fff;
+    --text:#1e293b;
+    --muted:#64748b;
+    --light:#f8fafc;
+    --border:#e2e8f0;
+    --radius:12px;
+    --shadow:0 4px 24px rgba(0,0,0,0.08);
+    --shadow-lg:0 12px 48px rgba(0,0,0,0.14);
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;color:var(--text);background:#fff;line-height:1.6}
+
+  /* ── NAVBAR ── */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+    transition:box-shadow .3s
+  }
+  nav.scrolled{box-shadow:var(--shadow)}
+  .nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo-icon{width:42px;height:42px;background:var(--grad);border-radius:10px;display:grid;place-items:center;color:#fff;font-size:20px;font-weight:800;flex-shrink:0}
+  .logo-text{display:flex;flex-direction:column;line-height:1.1}
+  .logo-text span:first-child{font-size:15px;font-weight:700;color:var(--teal-dark)}
+  .logo-text span:last-child{font-size:11px;color:var(--muted);font-weight:500}
+  .nav-links{display:flex;align-items:center;gap:8px;list-style:none}
+  .nav-links a{text-decoration:none;color:var(--text);font-size:14px;font-weight:500;padding:6px 14px;border-radius:8px;transition:.2s}
+  .nav-links a:hover{background:var(--blue-light);color:var(--blue)}
+  .nav-cta{background:var(--grad)!important;color:#fff!important;padding:8px 18px!important;border-radius:8px!important}
+  .nav-cta:hover{opacity:.9;background:var(--grad)!important}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+  .hamburger span{width:24px;height:2px;background:var(--text);border-radius:2px;transition:.3s}
+  .mobile-menu{display:none;position:fixed;inset:68px 0 0 0;background:#fff;z-index:999;padding:24px;flex-direction:column;gap:8px;border-top:1px solid var(--border)}
+  .mobile-menu a{display:block;text-decoration:none;color:var(--text);font-size:16px;font-weight:500;padding:12px 16px;border-radius:10px;transition:.2s}
+  .mobile-menu a:hover,.mobile-menu a.active{background:var(--blue-light);color:var(--blue)}
+  .mobile-menu.open{display:flex}
+
+  /* ── HERO ── */
+  .hero{
+    min-height:100vh;padding-top:68px;
+    background:var(--grad2);
+    position:relative;overflow:hidden;
+    display:flex;align-items:center
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;
+    background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M50 50c0-5.5 4.5-10 10-10s10 4.5 10 10-4.5 10-10 10S50 55.5 50 50zm-30 0c0-5.5 4.5-10 10-10s10 4.5 10 10-4.5 10-10 10S20 55.5 20 50zm0-30c0-5.5 4.5-10 10-10s10 4.5 10 10-4.5 10-10 10S20 25.5 20 20zm30 0c0-5.5 4.5-10 10-10s10 4.5 10 10-4.5 10-10 10S50 25.5 50 20z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.15}
+  .hero-blob.b1{width:500px;height:500px;background:#0d9488;top:-100px;right:-100px}
+  .hero-blob.b2{width:400px;height:400px;background:#3b82f6;bottom:-100px;left:-100px}
+  .hero-inner{max-width:1200px;margin:0 auto;padding:80px 24px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);padding:6px 16px;border-radius:100px;color:var(--teal-light);font-size:13px;font-weight:500;margin-bottom:24px}
+  .hero-badge i{font-size:12px}
+  .hero-title{font-family:'Playfair Display',serif;font-size:clamp(38px,5vw,64px);color:#fff;line-height:1.15;margin-bottom:20px}
+  .hero-title span{color:var(--teal-light)}
+  .hero-sub{color:rgba(255,255,255,0.75);font-size:17px;margin-bottom:36px;max-width:480px}
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;border:none;transition:.2s}
+  .btn-primary{background:#fff;color:var(--teal-dark)}
+  .btn-primary:hover{background:var(--teal-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.2)}
+  .btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,0.4)}
+  .btn-outline:hover{background:rgba(255,255,255,0.1);border-color:#fff;transform:translateY(-2px)}
+  .hero-stats{display:flex;gap:32px;margin-top:48px}
+  .stat{text-align:center}
+  .stat-num{font-size:32px;font-weight:800;color:#fff}
+  .stat-lbl{font-size:12px;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:.8px}
+  .hero-card{background:rgba(255,255,255,0.08);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.15);border-radius:20px;padding:32px}
+  .hero-card h3{color:#fff;font-size:18px;font-weight:700;margin-bottom:20px}
+  .subject-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .subject-item{background:rgba(255,255,255,0.1);border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:10px;color:#fff}
+  .subject-item i{font-size:20px;color:var(--teal-light)}
+  .subject-item span{font-size:14px;font-weight:500}
+  .class-badge{margin-top:20px;background:var(--teal);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:10px;color:#fff}
+  .class-badge i{font-size:16px}
+  .class-badge span{font-size:14px;font-weight:500}
+
+  /* ── SECTIONS ── */
+  section{padding:96px 24px}
+  .container{max-width:1200px;margin:0 auto}
+  .section-tag{display:inline-flex;align-items:center;gap:6px;background:var(--blue-light);color:var(--blue);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;padding:5px 14px;border-radius:100px;margin-bottom:16px}
+  .section-title{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,44px);color:var(--text);margin-bottom:16px;line-height:1.2}
+  .section-title span{color:var(--teal)}
+  .section-sub{color:var(--muted);font-size:16px;max-width:580px}
+  .section-head{margin-bottom:60px}
+  .section-head.center{text-align:center}
+  .section-head.center .section-sub{margin:0 auto}
+
+  /* ── ABOUT ── */
+  #about{background:var(--light)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .about-img-wrap{position:relative}
+  .about-img{background:var(--grad);border-radius:20px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .about-img-inner{text-align:center;color:#fff;padding:40px}
+  .about-img-inner i{font-size:80px;opacity:.7;margin-bottom:16px;display:block}
+  .about-img-inner p{font-size:18px;font-weight:600;opacity:.9}
+  .about-badge-float{position:absolute;bottom:-20px;right:-20px;background:#fff;border-radius:14px;padding:16px 20px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:12px}
+  .about-badge-float .icon{width:44px;height:44px;background:var(--grad);border-radius:10px;display:grid;place-items:center;color:#fff;font-size:18px;flex-shrink:0}
+  .about-badge-float .info strong{display:block;font-size:15px;color:var(--text)}
+  .about-badge-float .info span{font-size:12px;color:var(--muted)}
+  .about-points{margin-top:28px;display:flex;flex-direction:column;gap:14px}
+  .about-point{display:flex;align-items:flex-start;gap:12px}
+  .about-point .check{width:24px;height:24px;background:var(--teal);border-radius:6px;display:grid;place-items:center;color:#fff;font-size:12px;flex-shrink:0;margin-top:2px}
+  .about-point p{font-size:15px;color:var(--muted);line-height:1.6}
+
+  /* ── COURSES ── */
+  .courses-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+  .course-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:28px;transition:.3s;position:relative;overflow:hidden}
+  .course-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--grad)}
+  .course-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+  .course-icon{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-size:24px;margin-bottom:20px}
+  .course-icon.teal{background:#f0fdf4;color:var(--teal)}
+  .course-icon.blue{background:var(--blue-light);color:var(--blue-mid)}
+  .course-icon.orange{background:#fff7ed;color:#ea580c}
+  .course-icon.purple{background:#faf5ff;color:#7c3aed}
+  .course-card h3{font-size:18px;font-weight:700;margin-bottom:8px}
+  .course-card p{color:var(--muted);font-size:14px;line-height:1.6}
+  .course-tag{margin-top:16px;display:inline-block;background:var(--blue-light);color:var(--blue);font-size:12px;font-weight:600;padding:4px 10px;border-radius:100px}
+
+  /* ── FEATURES ── */
+  #features{background:var(--light)}
+  .features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+  .feature-card{background:#fff;border-radius:var(--radius);padding:32px;box-shadow:var(--shadow);transition:.3s;display:flex;align-items:flex-start;gap:20px}
+  .feature-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+  .feature-icon{width:52px;height:52px;background:var(--grad);border-radius:12px;display:grid;place-items:center;color:#fff;font-size:20px;flex-shrink:0}
+  .feature-card h3{font-size:17px;font-weight:700;margin-bottom:8px}
+  .feature-card p{color:var(--muted);font-size:14px;line-height:1.6}
+
+  /* ── VISION ── */
+  .vision-wrap{background:var(--grad);border-radius:24px;padding:64px;position:relative;overflow:hidden}
+  .vision-wrap::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;background:rgba(255,255,255,0.05);border-radius:50%}
+  .vision-wrap::after{content:'';position:absolute;bottom:-80px;left:-80px;width:300px;height:300px;background:rgba(255,255,255,0.05);border-radius:50%}
+  .vision-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;position:relative;z-index:1}
+  .vision-content .section-title{color:#fff}
+  .vision-content .section-sub{color:rgba(255,255,255,0.75)}
+  .vision-points{margin-top:28px;display:flex;flex-direction:column;gap:16px}
+  .vision-point{display:flex;align-items:center;gap:12px;color:#fff}
+  .vision-point i{color:var(--teal-light);font-size:18px}
+  .vision-point span{font-size:15px}
+  .vision-cards{display:flex;flex-direction:column;gap:16px}
+  .vision-card{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:14px;padding:24px;backdrop-filter:blur(10px)}
+  .vision-card h4{color:#fff;font-size:16px;font-weight:700;margin-bottom:6px}
+  .vision-card p{color:rgba(255,255,255,0.7);font-size:13px}
+
+  /* ── ADMISSION FORM ── */
+  #admission{background:var(--light)}
+  .form-wrap{background:#fff;border-radius:20px;box-shadow:var(--shadow-lg);padding:48px;max-width:800px;margin:0 auto}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .form-group{display:flex;flex-direction:column;gap:6px}
+  .form-group.full{grid-column:1/-1}
+  label{font-size:13px;font-weight:600;color:var(--text)}
+  label span{color:#ef4444}
+  input,select,textarea{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;transition:.2s;background:#fff;color:var(--text)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,148,136,0.12)}
+  input.error,select.error,textarea.error{border-color:#ef4444}
+  .error-msg{font-size:12px;color:#ef4444;display:none}
+  .error-msg.show{display:block}
+  textarea{resize:vertical;min-height:90px}
+  .submit-btn{width:100%;padding:14px;background:var(--grad);color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}
+  .submit-btn:hover{opacity:.9;transform:translateY(-1px);box-shadow:0 8px 24px rgba(13,148,136,0.35)}
+  .form-success{display:none;background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:20px;text-align:center;color:#15803d;margin-top:16px}
+  .form-success i{font-size:28px;margin-bottom:8px;display:block}
+  .form-success.show{display:block}
+
+  /* ── CONTACT ── */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .contact-info{display:flex;flex-direction:column;gap:24px}
+  .contact-item{display:flex;gap:16px;align-items:flex-start}
+  .contact-item .icon{width:48px;height:48px;background:var(--grad);border-radius:12px;display:grid;place-items:center;color:#fff;font-size:18px;flex-shrink:0}
+  .contact-item h4{font-size:15px;font-weight:700;margin-bottom:4px}
+  .contact-item p,.contact-item a{color:var(--muted);font-size:14px;text-decoration:none;line-height:1.6}
+  .contact-item a:hover{color:var(--teal)}
+  .map-wrap{border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border)}
+  .map-wrap iframe{width:100%;height:360px;border:0;display:block}
+
+  /* ── FOOTER ── */
+  footer{background:var(--grad2);color:#fff;padding:48px 24px 24px}
+  .footer-inner{max-width:1200px;margin:0 auto}
+  .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:40px}
+  .footer-logo{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .footer-logo .icon{width:44px;height:44px;background:rgba(255,255,255,0.15);border-radius:10px;display:grid;place-items:center;font-size:20px;font-weight:800}
+  .footer-logo .text{font-size:16px;font-weight:700}
+  .footer-desc{color:rgba(255,255,255,0.6);font-size:14px;line-height:1.7;max-width:300px}
+  .footer-col h4{font-size:15px;font-weight:700;margin-bottom:16px;color:var(--teal-light)}
+  .footer-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .footer-links a{color:rgba(255,255,255,0.65);text-decoration:none;font-size:14px;transition:.2s}
+  .footer-links a:hover{color:#fff}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  .footer-bottom p{color:rgba(255,255,255,0.5);font-size:13px}
+  .footer-bottom a{color:rgba(255,255,255,.5);text-decoration:none}
+  .footer-bottom a:hover{color:#fff}
+
+  /* ── WHATSAPP FLOAT ── */
+  .whatsapp-float{
+    position:fixed;bottom:28px;right:28px;z-index:999;
+    width:58px;height:58px;background:#25d366;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:28px;text-decoration:none;
+    box-shadow:0 8px 24px rgba(37,211,102,0.5);
+    transition:.3s;animation:pulse 2.5s infinite
+  }
+  .whatsapp-float:hover{transform:scale(1.12);box-shadow:0 12px 36px rgba(37,211,102,0.6)}
+  @keyframes pulse{0%,100%{box-shadow:0 8px 24px rgba(37,211,102,0.5)}50%{box-shadow:0 8px 36px rgba(37,211,102,0.8)}}
+
+  /* ── SCROLL TO TOP ── */
+  .scroll-top{
+    position:fixed;bottom:28px;left:28px;z-index:999;
+    width:44px;height:44px;background:var(--grad);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:18px;cursor:pointer;border:none;
+    box-shadow:var(--shadow);transition:.3s;opacity:0;pointer-events:none
+  }
+  .scroll-top.show{opacity:1;pointer-events:auto}
+  .scroll-top:hover{transform:translateY(-3px)}
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:900px){
+    .hero-inner,.about-grid,.contact-grid,.footer-top,.vision-grid{grid-template-columns:1fr}
+    .hero-card{display:none}
+    .hero-inner{text-align:center}
+    .hero-btns{justify-content:center}
+    .hero-stats{justify-content:center}
+    .about-badge-float{right:20px}
+    .vision-wrap{padding:40px 28px}
+    .footer-top{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:640px){
+    section{padding:64px 20px}
+    .nav-links{display:none}
+    .hamburger{display:flex}
+    .form-grid{grid-template-columns:1fr}
+    .form-group.full{grid-column:1}
+    .form-wrap{padding:28px 20px}
+    .footer-top{grid-template-columns:1fr}
+    .footer-bottom{flex-direction:column;text-align:center}
+    .vision-wrap{padding:32px 20px}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="logo">
+      <div class="logo-icon">N</div>
+      <div class="logo-text">
+        <span>Nabadiganta</span>
+        <span>Coaching Center</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#vision">Vision</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#admission" class="nav-cta">Enroll Now</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMenu()">Home</a>
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#courses" onclick="closeMenu()">Courses</a>
+  <a href="#features" onclick="closeMenu()">Features</a>
+  <a href="#vision" onclick="closeMenu()">Vision</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+  <a href="#admission" onclick="closeMenu()" class="active">Enroll Now</a>
+</div>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-blob b1"></div>
+  <div class="hero-blob b2"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fas fa-star"></i>Trusted Coaching Since Inception</div>
+      <h1 class="hero-title">Shape Your<br><span>Bright Future</span><br>With Us</h1>
+      <p class="hero-sub">Expert offline coaching for Classes 5–10 in Maths, Science, English & Computer — with online doubt-solving support whenever you need it.</p>
+      <div class="hero-btns">
+        <a href="#admission" class="btn btn-primary"><i class="fas fa-pen-to-square"></i>Enroll Now</a>
+        <a href="#about" class="btn btn-outline"><i class="fas fa-play-circle"></i>Learn More</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">6</div><div class="stat-lbl">Classes</div></div>
+        <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Subjects</div></div>
+        <div class="stat"><div class="stat-num">24/7</div><div class="stat-lbl">Support</div></div>
+        <div class="stat"><div class="stat-num">100%</div><div class="stat-lbl">Dedication</div></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3><i class="fas fa-book-open" style="color:var(--teal-light);margin-right:8px"></i>Our Subjects</h3>
+      <div class="subject-grid">
+        <div class="subject-item"><i class="fas fa-square-root-variable"></i><span>Mathematics</span></div>
+        <div class="subject-item"><i class="fas fa-flask"></i><span>Science</span></div>
+        <div class="subject-item"><i class="fas fa-language"></i><span>English</span></div>
+        <div class="subject-item"><i class="fas fa-laptop-code"></i><span>Computer</span></div>
+      </div>
+      <div class="class-badge"><i class="fas fa-graduation-cap"></i><span>Classes 5 to 10 &nbsp;|&nbsp; Offline Mode</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <div class="about-img">
+          <div class="about-img-inner">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <p>Expert Teaching & Guidance</p>
+          </div>
+        </div>
+        <div class="about-badge-float">
+          <div class="icon"><i class="fas fa-user-tie"></i></div>
+          <div class="info">
+            <strong>Prasanjit Das</strong>
+            <span>Founder &amp; Lead Educator</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-tag"><i class="fas fa-info-circle"></i>About Us</div>
+        <h2 class="section-title">Empowering Students with <span>Quality Education</span></h2>
+        <p style="color:var(--muted);font-size:15px;line-height:1.8;margin-bottom:24px">
+          Nabadiganta Coaching Center, founded by <strong>Prasanjit Das</strong>, is dedicated to providing high-quality education to students from Class 5 to 10. Located in Dakshin Gobindapur, we combine the personal touch of offline teaching with modern online doubt-support to give every student the best of both worlds.
+        </p>
+        <div class="about-points">
+          <div class="about-point"><div class="check"><i class="fas fa-check"></i></div><p>Personal attention for every student in a structured classroom environment.</p></div>
+          <div class="about-point"><div class="check"><i class="fas fa-check"></i></div><p>Comprehensive coverage of Maths, Science, English & Computer for Classes 5–10.</p></div>
+          <div class="about-point"><div class="check"><i class="fas fa-check"></i></div><p>Students can connect with online experts anytime for doubt resolution — no doubt left unsolved.</p></div>
+          <div class="about-point"><div class="check"><i class="fas fa-check"></i></div><p>Regular tests, feedback and progress tracking to ensure continuous improvement.</p></div>
+        </div>
+        <div style="margin-top:32px;display:flex;gap:14px;flex-wrap:wrap">
+          <a href="#admission" class="btn btn-primary" style="background:var(--grad);color:#fff"><i class="fas fa-user-plus"></i>Join Today</a>
+          <a href="tel:9088783524" class="btn btn-outline" style="border-color:var(--teal);color:var(--teal)"><i class="fas fa-phone"></i>Call Us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="container">
+    <div class="section-head center">
+      <div class="section-tag"><i class="fas fa-book"></i>Our Courses</div>
+      <h2 class="section-title">Subjects We <span>Teach</span></h2>
+      <p class="section-sub">Comprehensive curriculum designed to build a strong academic foundation for students across all levels.</p>
+    </div>
+    <div class="courses-grid">
+      <div class="course-card">
+        <div class="course-icon teal"><i class="fas fa-square-root-variable"></i></div>
+        <h3>Mathematics</h3>
+        <p>From arithmetic to algebra and geometry — we build strong mathematical reasoning and problem-solving skills step by step.</p>
+        <span class="course-tag">Classes 5–10</span>
+      </div>
+      <div class="course-card">
+        <div class="course-icon blue"><i class="fas fa-flask"></i></div>
+        <h3>Science</h3>
+        <p>Physics, Chemistry & Biology made easy through concept-based learning, experiments and real-world applications.</p>
+        <span class="course-tag">Classes 5–10</span>
+      </div>
+      <div class="course-card">
+        <div class="course-icon orange"><i class="fas fa-book-open"></i></div>
+        <h3>English</h3>
+        <p>Grammar, reading comprehension, essay writing and vocabulary — building confident communicators for the future.</p>
+        <span class="course-tag">Classes 5–10</span>
+      </div>
+      <div class="course-card">
+        <div class="course-icon purple"><i class="fas fa-laptop-code"></i></div>
+        <h3>Computer</h3>
+        <p>Foundational computer skills, programming basics and digital literacy to prepare students for the modern world.</p>
+        <span class="course-tag">Classes 5–10</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="container">
+    <div class="section-head center">
+      <div class="section-tag"><i class="fas fa-star"></i>Why Choose Us</div>
+      <h2 class="section-title">What Makes Us <span>Different</span></h2>
+      <p class="section-sub">We go beyond textbooks to ensure every student succeeds with the right support and guidance.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+        <div>
+          <h3>Expert Offline Teaching</h3>
+          <p>Face-to-face instruction in a focused classroom setting ensures maximum learning and personal attention for each student.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-wifi"></i></div>
+        <div>
+          <h3>Online Doubt Support</h3>
+          <p>Stuck at home? No problem. Students get access to online expert support to resolve doubts whenever they arise.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-users"></i></div>
+        <div>
+          <h3>Small Batch Sizes</h3>
+          <p>We keep class sizes small so every student gets personalized attention and no one is left behind.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-clipboard-check"></i></div>
+        <div>
+          <h3>Regular Assessments</h3>
+          <p>Periodic tests and evaluations help track progress and identify areas that need extra focus and improvement.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-money-bill-wave"></i></div>
+        <div>
+          <h3>Affordable Fees</h3>
+          <p>Quality education shouldn't be out of reach. Our fee structure is designed to be accessible to every family.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-trophy"></i></div>
+        <div>
+          <h3>Result-Oriented Approach</h3>
+          <p>Our teaching methodology is designed to deliver real academic results and build student confidence year after year.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section id="vision">
+  <div class="container">
+    <div class="vision-wrap">
+      <div class="vision-grid">
+        <div class="vision-content">
+          <div class="section-tag" style="background:rgba(255,255,255,0.15);color:#fff"><i class="fas fa-eye"></i>Our Vision</div>
+          <h2 class="section-title" style="color:#fff">Building Tomorrow's<br><span style="color:var(--teal-light)">Leaders Today</span></h2>
+          <p class="section-sub">At Nabadiganta, we believe every child has the potential to excel. Our mission is to unlock that potential through quality teaching, mentorship and innovation.</p>
+          <div class="vision-points">
+            <div class="vision-point"><i class="fas fa-check-circle"></i><span>Make quality education accessible to every student in the region</span></div>
+            <div class="vision-point"><i class="fas fa-check-circle"></i><span>Bridge the gap between offline learning and digital resources</span></div>
+            <div class="vision-point"><i class="fas fa-check-circle"></i><span>Nurture critical thinking and academic confidence in every child</span></div>
+            <div class="vision-point"><i class="fas fa-check-circle"></i><span>Be the most trusted coaching center in Dakshin Gobindapur</span></div>
+          </div>
+        </div>
+        <div class="vision-cards">
+          <div class="vision-card">
+            <h4><i class="fas fa-bullseye" style="margin-right:8px;color:var(--teal-light)"></i>Our Mission</h4>
+            <p>To deliver exceptional coaching that prepares students academically, intellectually and personally for their future challenges.</p>
+          </div>
+          <div class="vision-card">
+            <h4><i class="fas fa-lightbulb" style="margin-right:8px;color:var(--teal-light)"></i>Our Approach</h4>
+            <p>Concept-first teaching with regular practice, test feedback and both offline and online support — the complete learning system.</p>
+          </div>
+          <div class="vision-card">
+            <h4><i class="fas fa-heart" style="margin-right:8px;color:var(--teal-light)"></i>Our Promise</h4>
+            <p>We are committed to the academic success of every student. If you learn here, you grow here — that's the Nabadiganta guarantee.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMISSION FORM -->
+<section id="admission" style="background:var(--light)">
+  <div class="container">
+    <div class="section-head center">
+      <div class="section-tag"><i class="fas fa-user-plus"></i>Admission</div>
+      <h2 class="section-title">Enroll Your <span>Child Today</span></h2>
+      <p class="section-sub">Fill in the form below and we'll get back to you within 24 hours to confirm your admission.</p>
+    </div>
+    <div class="form-wrap">
+      <form id="admissionForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Student's Name <span>*</span></label>
+            <input type="text" id="studentName" placeholder="Enter full name"/>
+            <span class="error-msg" id="nameErr">Please enter the student's name.</span>
+          </div>
+          <div class="form-group">
+            <label>Guardian's Name <span>*</span></label>
+            <input type="text" id="guardianName" placeholder="Father / Mother / Guardian"/>
+            <span class="error-msg" id="guardianErr">Please enter guardian's name.</span>
+          </div>
+          <div class="form-group">
+            <label>Phone Number <span>*</span></label>
+            <input type="tel" id="phone" placeholder="10-digit mobile number" maxlength="10"/>
+            <span class="error-msg" id="phoneErr">Enter a valid 10-digit phone number.</span>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="Optional email address"/>
+            <span class="error-msg" id="emailErr">Enter a valid email address.</span>
+          </div>
+          <div class="form-group">
+            <label>Class to Enroll <span>*</span></label>
+            <select id="classSelect">
+              <option value="">-- Select Class --</option>
+              <option>Class 5</option><option>Class 6</option><option>Class 7</option>
+              <option>Class 8</option><option>Class 9</option><option>Class 10</option>
+            </select>
+            <span class="error-msg" id="classErr">Please select a class.</span>
+          </div>
+          <div class="form-group">
+            <label>Subjects Interested In <span>*</span></label>
+            <select id="subject">
+              <option value="">-- Select Subject(s) --</option>
+              <option>All Subjects</option>
+              <option>Mathematics</option><option>Science</option><option>English</option><option>Computer</option>
+              <option>Maths + Science</option><option>Maths + English</option>
+            </select>
+            <span class="error-msg" id="subjectErr">Please select a subject.</span>
+          </div>
+          <div class="form-group full">
+            <label>Address / Any Message</label>
+            <textarea id="message" placeholder="Your address or any additional information..."></textarea>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i>Submit Admission Enquiry</button>
+        <div class="form-success" id="formSuccess">
+          <i class="fas fa-check-circle"></i>
+          <strong>Thank you! Your enquiry has been submitted.</strong>
+          <p style="margin-top:4px;font-size:14px">We will contact you on your number soon. You can also reach us directly at <strong>9088783524</strong>.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-tag"><i class="fas fa-map-marker-alt"></i>Contact</div>
+      <h2 class="section-title">Get in <span>Touch</span></h2>
+      <p class="section-sub">We're always happy to hear from you. Visit us, call us or drop a WhatsApp message.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <h4>Our Location</h4>
+            <p>R9F8+WR5 Dakshin Gobindapur,<br>West Bengal – 743371</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="icon"><i class="fas fa-phone"></i></div>
+          <div>
+            <h4>Phone</h4>
+            <a href="tel:9088783524">+91 9088783524</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="icon"><i class="fab fa-whatsapp"></i></div>
+          <div>
+            <h4>WhatsApp</h4>
+            <a href="https://wa.me/919088783524" target="_blank">Chat with us on WhatsApp</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="icon"><i class="fas fa-user-tie"></i></div>
+          <div>
+            <h4>Founder</h4>
+            <p>Prasanjit Das</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="icon"><i class="fas fa-clock"></i></div>
+          <div>
+            <h4>Class Timings</h4>
+            <p>Mon – Sat &nbsp;|&nbsp; Morning & Evening Batches<br>Contact us for exact schedule</p>
+          </div>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3684.1!2d88.45!3d22.56!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a02772b3d0b0001%3A0x3d1b3e5a7b2c8f0!2sDakshin+Gobindapur%2C+West+Bengal+743371!5e0!3m2!1sen!2sin!4v1"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Nabadiganta Coaching Center Location"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo"><div class="icon">N</div><div class="text">Nabadiganta Coaching Center</div></div>
+        <p class="footer-desc">Empowering students from Class 5 to 10 with quality offline coaching and on-demand online doubt support in Dakshin Gobindapur.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#vision">Vision</a></li>
+          <li><a href="#admission">Enroll Now</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul class="footer-links">
+          <li><a href="tel:9088783524"><i class="fas fa-phone" style="margin-right:6px"></i>9088783524</a></li>
+          <li><a href="https://wa.me/919088783524" target="_blank"><i class="fab fa-whatsapp" style="margin-right:6px"></i>WhatsApp</a></li>
+          <li><a href="#contact"><i class="fas fa-map-marker-alt" style="margin-right:6px"></i>Dakshin Gobindapur</a></li>
+          <li><a href="#contact"><i class="fas fa-map-pin" style="margin-right:6px"></i>743371, West Bengal</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Nabadiganta Coaching Center. Founded by Prasanjit Das.</p>
+      <p>Made with <i class="fas fa-heart" style="color:#f87171"></i> for Education</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/919088783524" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- SCROLL TO TOP -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+  // Navbar scroll
+  const nav = document.getElementById('navbar');
+  const scrollTop = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+    scrollTop.classList.toggle('show', window.scrollY > 300);
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // Form validation
+  document.getElementById('admissionForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    let valid = true;
+
+    const fields = [
+      { id:'studentName', errId:'nameErr', check: v => v.trim().length > 1 },
+      { id:'guardianName', errId:'guardianErr', check: v => v.trim().length > 1 },
+      { id:'phone', errId:'phoneErr', check: v => /^[6-9]\d{9}$/.test(v.trim()) },
+      { id:'classSelect', errId:'classErr', check: v => v !== '' },
+      { id:'subject', errId:'subjectErr', check: v => v !== '' },
+    ];
+
+    fields.forEach(f => {
+      const el = document.getElementById(f.id);
+      const err = document.getElementById(f.errId);
+      if (!f.check(el.value)) {
+        el.classList.add('error'); err.classList.add('show'); valid = false;
+      } else {
+        el.classList.remove('error'); err.classList.remove('show');
+      }
+    });
+
+    // Email optional but validate if filled
+    const emailEl = document.getElementById('email');
+    const emailErr = document.getElementById('emailErr');
+    if (emailEl.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())) {
+      emailEl.classList.add('error'); emailErr.classList.add('show'); valid = false;
+    } else {
+      emailEl.classList.remove('error'); emailErr.classList.remove('show');
+    }
+
+    if (valid) {
+      document.getElementById('formSuccess').classList.add('show');
+      this.reset();
+      document.getElementById('formSuccess').scrollIntoView({behavior:'smooth',block:'center'});
+    }
+  });
+
+  // Clear error on input
+  document.querySelectorAll('input,select,textarea').forEach(el => {
+    el.addEventListener('input', () => { el.classList.remove('error'); });
+  });
+</script>
+</body>
+</html>
